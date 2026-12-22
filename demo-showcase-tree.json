@@ -1,0 +1,1862 @@
+{
+  "app": "task-skill-tree-editor",
+  "version": 2,
+  "exportedAt": "2026-11-14T19:30:00.000Z",
+  "categories": {
+    "core": {
+      "label": "Точка Сборки",
+      "color": "#c8971a",
+      "icon": "✦"
+    },
+    "capital": {
+      "label": "Капитал & Квартира",
+      "color": "#4a9c5f",
+      "icon": "🏰"
+    },
+    "reviews": {
+      "label": "YouTube & Медиа",
+      "color": "#d05050",
+      "icon": "🎬"
+    },
+    "dev": {
+      "label": "IT & Программирование",
+      "color": "#3f8f7f",
+      "icon": "💻"
+    },
+    "fitness": {
+      "label": "Биохакинг & Тело",
+      "color": "#e07a30",
+      "icon": "🏋️"
+    },
+    "english": {
+      "label": "English Fluency",
+      "color": "#4a80c0",
+      "icon": "🇬🇧"
+    },
+    "mind": {
+      "label": "Второй Мозг & Книги",
+      "color": "#8860c0",
+      "icon": "📚"
+    },
+    "chaos": {
+      "label": "Фокус & Осознанность",
+      "color": "#b05090",
+      "icon": "🌀"
+    },
+    "gaming": {
+      "label": "Стриминг & Игры",
+      "color": "#9b59b6",
+      "icon": "🎮"
+    }
+  },
+  "tasks": [
+    {
+      "id": "root",
+      "name": "Пробуждение Героя",
+      "cat": "core",
+      "desc": "Центральная точка сборки. Вход в осознанную систему прокачки жизни.",
+      "x": 0.0,
+      "y": 0.0,
+      "deps": [],
+      "cost": 0,
+      "tier": 0,
+      "stats": {
+        "Класс": "Архитектор",
+        "Ранг": "Ветеран"
+      },
+      "taskType": "root",
+      "proofGapHours": 0,
+      "xpReward": 0,
+      "dailyCap": 0
+    },
+    {
+      "id": "cap-1",
+      "name": "Учёт всех трат",
+      "cat": "capital",
+      "desc": "Фиксировать все расходы каждый вечер за 3 минуты без пропусков.",
+      "x": -22.57,
+      "y": 2.4,
+      "deps": [
+        "root"
+      ],
+      "cost": 1,
+      "tier": 1,
+      "stats": {
+        "Дисциплина": "+1"
+      },
+      "taskType": "repeatable",
+      "proofGapHours": 20,
+      "xpReward": 15,
+      "dailyCap": 1
+    },
+    {
+      "id": "cap-2",
+      "name": "Оптимизация подписок",
+      "cat": "capital",
+      "desc": "Отключить лишние подписки и импульсивные траты в приложениях.",
+      "x": -23.88,
+      "y": 4.6,
+      "deps": [
+        "cap-1"
+      ],
+      "cost": 1,
+      "tier": 2,
+      "stats": {
+        "Экономия": "+5k/мес"
+      },
+      "taskType": "milestone",
+      "proofGapHours": 24,
+      "xpReward": 35,
+      "dailyCap": 1
+    },
+    {
+      "id": "cap-3",
+      "name": "Подушка 100к ₽",
+      "cat": "capital",
+      "desc": "Накопить базовый неприкосновенный резерв на отдельном накопительном счёте.",
+      "x": -21.27,
+      "y": 4.6,
+      "deps": [
+        "cap-1"
+      ],
+      "cost": 2,
+      "tier": 2,
+      "stats": {
+        "Защита": "+2"
+      },
+      "taskType": "milestone",
+      "proofGapHours": 48,
+      "xpReward": 60,
+      "dailyCap": 1
+    },
+    {
+      "id": "cap-4",
+      "name": "Автоперевод 20% дохода",
+      "cat": "capital",
+      "desc": "В день зарплаты сразу переводить долю на брокерский и накопительный счета.",
+      "x": -23.22,
+      "y": 6.8,
+      "deps": [
+        "cap-2",
+        "cap-3"
+      ],
+      "cost": 2,
+      "tier": 3,
+      "stats": {
+        "Капитал": "+3"
+      },
+      "taskType": "repeatable",
+      "proofGapHours": 168,
+      "xpReward": 40,
+      "dailyCap": 1
+    },
+    {
+      "id": "cap-5",
+      "name": "Разбор облигаций и ОФЗ",
+      "cat": "capital",
+      "desc": "Изучить доходность, купоны и диверсификацию надёжных инструментов.",
+      "x": -20.62,
+      "y": 6.8,
+      "deps": [
+        "cap-3"
+      ],
+      "cost": 2,
+      "tier": 3,
+      "stats": {
+        "Интеллект": "+2"
+      },
+      "taskType": "milestone",
+      "proofGapHours": 48,
+      "xpReward": 50,
+      "dailyCap": 1
+    },
+    {
+      "id": "cap-6",
+      "name": "Первый купонный доход",
+      "cat": "capital",
+      "desc": "Собрать портфель, приносящий регулярный пассивный кэшфлоу.",
+      "x": -21.93,
+      "y": 9.0,
+      "deps": [
+        "cap-4",
+        "cap-5"
+      ],
+      "cost": 3,
+      "tier": 4,
+      "stats": {
+        "Доход": "+1"
+      },
+      "taskType": "milestone",
+      "proofGapHours": 72,
+      "xpReward": 90,
+      "dailyCap": 1
+    },
+    {
+      "id": "cap-7",
+      "name": "Подушка 500к ₽",
+      "cat": "capital",
+      "desc": "Полная финансовая броня на полгода спокойной жизни и манёвра.",
+      "x": -21.93,
+      "y": 11.2,
+      "deps": [
+        "cap-6"
+      ],
+      "cost": 4,
+      "tier": 4,
+      "stats": {
+        "Броня": "+5"
+      },
+      "taskType": "milestone",
+      "proofGapHours": 72,
+      "xpReward": 130,
+      "dailyCap": 1
+    },
+    {
+      "id": "cap-8",
+      "name": "Первый взнос на квартиру",
+      "cat": "capital",
+      "desc": "Главный босс ветки: накопить стартовый капитал для своей недвижимости.",
+      "x": -21.93,
+      "y": 13.4,
+      "deps": [
+        "cap-7"
+      ],
+      "cost": 5,
+      "tier": 4,
+      "stats": {
+        "Титул": "Владелец"
+      },
+      "taskType": "milestone",
+      "proofGapHours": 168,
+      "xpReward": 250,
+      "dailyCap": 1
+    },
+    {
+      "id": "yt-1",
+      "name": "Дневник идей для видео",
+      "cat": "reviews",
+      "desc": "Записывать по 1-2 цепляющие темы, заголовка и тезиса для обзоров.",
+      "x": -16.12,
+      "y": 2.4,
+      "deps": [
+        "root"
+      ],
+      "cost": 1,
+      "tier": 1,
+      "stats": {
+        "Креатив": "+1"
+      },
+      "taskType": "repeatable",
+      "proofGapHours": 20,
+      "xpReward": 15,
+      "dailyCap": 1
+    },
+    {
+      "id": "yt-2",
+      "name": "Базовый звук и петличка",
+      "cat": "reviews",
+      "desc": "Настроить шумоподавление и эквалайзер, чтобы голос звучал чисто.",
+      "x": -17.43,
+      "y": 4.6,
+      "deps": [
+        "yt-1"
+      ],
+      "cost": 1,
+      "tier": 2,
+      "stats": {
+        "Качество": "+2"
+      },
+      "taskType": "milestone",
+      "proofGapHours": 24,
+      "xpReward": 30,
+      "dailyCap": 1
+    },
+    {
+      "id": "yt-3",
+      "name": "Сценарий по хук-формуле",
+      "cat": "reviews",
+      "desc": "Написать сценарий на 8 минут с сильными первыми 30 секундами.",
+      "x": -14.82,
+      "y": 4.6,
+      "deps": [
+        "yt-1"
+      ],
+      "cost": 2,
+      "tier": 2,
+      "stats": {
+        "Сторителлинг": "+2"
+      },
+      "taskType": "repeatable",
+      "proofGapHours": 24,
+      "xpReward": 30,
+      "dailyCap": 1
+    },
+    {
+      "id": "yt-4",
+      "name": "Монтаж с динамикой",
+      "cat": "reviews",
+      "desc": "Освоить J-cut, B-roll вставки, саунд-дизайн и субтитры.",
+      "x": -16.77,
+      "y": 6.8,
+      "deps": [
+        "yt-2",
+        "yt-3"
+      ],
+      "cost": 2,
+      "tier": 3,
+      "stats": {
+        "Скилл": "+3"
+      },
+      "taskType": "milestone",
+      "proofGapHours": 48,
+      "xpReward": 55,
+      "dailyCap": 1
+    },
+    {
+      "id": "yt-5",
+      "name": "Кликабельное превью",
+      "cat": "reviews",
+      "desc": "Делать по 3 варианта обложки в Figma до публикации ролика.",
+      "x": -14.18,
+      "y": 6.8,
+      "deps": [
+        "yt-3"
+      ],
+      "cost": 2,
+      "tier": 3,
+      "stats": {
+        "CTR": "+2"
+      },
+      "taskType": "repeatable",
+      "proofGapHours": 48,
+      "xpReward": 35,
+      "dailyCap": 1
+    },
+    {
+      "id": "yt-6",
+      "name": "Первый выпуск на канале",
+      "cat": "reviews",
+      "desc": "Опубликовать полноценный обзор и собрать первую обратную связь.",
+      "x": -15.47,
+      "y": 9.0,
+      "deps": [
+        "yt-4",
+        "yt-5"
+      ],
+      "cost": 3,
+      "tier": 4,
+      "stats": {
+        "Смелость": "+4"
+      },
+      "taskType": "milestone",
+      "proofGapHours": 48,
+      "xpReward": 100,
+      "dailyCap": 1
+    },
+    {
+      "id": "yt-7",
+      "name": "Серия из 10 выпусков",
+      "cat": "reviews",
+      "desc": "Стабильный график публикаций раз в неделю без выгорания.",
+      "x": -16.77,
+      "y": 11.2,
+      "deps": [
+        "yt-6"
+      ],
+      "cost": 3,
+      "tier": 4,
+      "stats": {
+        "Выносливость": "+3"
+      },
+      "taskType": "repeatable",
+      "proofGapHours": 168,
+      "xpReward": 60,
+      "dailyCap": 1
+    },
+    {
+      "id": "yt-8",
+      "name": "Закрытый клуб для зрителей",
+      "cat": "reviews",
+      "desc": "Настроить бонусные материалы и ранний доступ для постоянных подписчиков.",
+      "x": -14.18,
+      "y": 11.2,
+      "deps": [
+        "yt-6",
+        "cap-4"
+      ],
+      "cost": 4,
+      "tier": 4,
+      "stats": {
+        "Монетизация": "+3"
+      },
+      "taskType": "milestone",
+      "proofGapHours": 72,
+      "xpReward": 120,
+      "dailyCap": 1
+    },
+    {
+      "id": "yt-9",
+      "name": "10 000 подписчиков",
+      "cat": "reviews",
+      "desc": "Легендарная веха медийного влияния и стабильной монетизации.",
+      "x": -15.47,
+      "y": 13.4,
+      "deps": [
+        "yt-7",
+        "yt-8"
+      ],
+      "cost": 5,
+      "tier": 4,
+      "stats": {
+        "Влияние": "+10"
+      },
+      "taskType": "milestone",
+      "proofGapHours": 168,
+      "xpReward": 250,
+      "dailyCap": 1
+    },
+    {
+      "id": "dev-1",
+      "name": "1 задача алгоритмов в день",
+      "cat": "dev",
+      "desc": "Решать по одной задаче на логику или структуры данных за 25 минут.",
+      "x": -9.68,
+      "y": 2.4,
+      "deps": [
+        "root"
+      ],
+      "cost": 1,
+      "tier": 1,
+      "stats": {
+        "Логика": "+1"
+      },
+      "taskType": "repeatable",
+      "proofGapHours": 18,
+      "xpReward": 20,
+      "dailyCap": 1
+    },
+    {
+      "id": "dev-2",
+      "name": "Чистый код и рефакторинг",
+      "cat": "dev",
+      "desc": "Разбирать старые модули, убирать дублирование и выносить чистые функции.",
+      "x": -10.98,
+      "y": 4.6,
+      "deps": [
+        "dev-1"
+      ],
+      "cost": 1,
+      "tier": 2,
+      "stats": {
+        "Инженерия": "+2"
+      },
+      "taskType": "repeatable",
+      "proofGapHours": 24,
+      "xpReward": 25,
+      "dailyCap": 1
+    },
+    {
+      "id": "dev-3",
+      "name": "Git workflow и ветвление",
+      "cat": "dev",
+      "desc": "Освоить rebase, осмысленные коммиты и оформление pull request.",
+      "x": -8.38,
+      "y": 4.6,
+      "deps": [
+        "dev-1"
+      ],
+      "cost": 1,
+      "tier": 2,
+      "stats": {
+        "Порядок": "+1"
+      },
+      "taskType": "milestone",
+      "proofGapHours": 24,
+      "xpReward": 30,
+      "dailyCap": 1
+    },
+    {
+      "id": "dev-4",
+      "name": "Собственный pet-проект",
+      "cat": "dev",
+      "desc": "Довести полезный инструмент до рабочего прототипа и выложить на GitHub.",
+      "x": -9.03,
+      "y": 6.8,
+      "deps": [
+        "dev-2",
+        "dev-3"
+      ],
+      "cost": 2,
+      "tier": 3,
+      "stats": {
+        "Портфолио": "+3"
+      },
+      "taskType": "milestone",
+      "proofGapHours": 48,
+      "xpReward": 70,
+      "dailyCap": 1
+    },
+    {
+      "id": "dev-5",
+      "name": "Покрытие тестами",
+      "cat": "dev",
+      "desc": "Написать unit и integration тесты для критичных сценариев проекта.",
+      "x": -11.63,
+      "y": 6.8,
+      "deps": [
+        "dev-2"
+      ],
+      "cost": 2,
+      "tier": 3,
+      "stats": {
+        "Надёжность": "+2"
+      },
+      "taskType": "repeatable",
+      "proofGapHours": 48,
+      "xpReward": 35,
+      "dailyCap": 1
+    },
+    {
+      "id": "dev-6",
+      "name": "Интеграция локальной LLM",
+      "cat": "dev",
+      "desc": "Поднять Ollama / API-клиент и встроить умного ассистента в свой инструмент.",
+      "x": -8.38,
+      "y": 9.0,
+      "deps": [
+        "dev-4"
+      ],
+      "cost": 3,
+      "tier": 4,
+      "stats": {
+        "AI-скилл": "+4"
+      },
+      "taskType": "milestone",
+      "proofGapHours": 48,
+      "xpReward": 85,
+      "dailyCap": 1
+    },
+    {
+      "id": "dev-7",
+      "name": "Автоматический CI/CD деплой",
+      "cat": "dev",
+      "desc": "Настроить автодеплой при пуше в main с проверкой сборки и линтера.",
+      "x": -10.98,
+      "y": 9.0,
+      "deps": [
+        "dev-4",
+        "dev-5"
+      ],
+      "cost": 3,
+      "tier": 4,
+      "stats": {
+        "Скорость": "+3"
+      },
+      "taskType": "milestone",
+      "proofGapHours": 48,
+      "xpReward": 80,
+      "dailyCap": 1
+    },
+    {
+      "id": "dev-8",
+      "name": "Опенсорс или SaaS релиз",
+      "cat": "dev",
+      "desc": "Запустить публичный продукт с реальными пользователями и обратной связью.",
+      "x": -9.68,
+      "y": 11.2,
+      "deps": [
+        "dev-6",
+        "dev-7"
+      ],
+      "cost": 4,
+      "tier": 4,
+      "stats": {
+        "Мастерство": "+6"
+      },
+      "taskType": "milestone",
+      "proofGapHours": 168,
+      "xpReward": 180,
+      "dailyCap": 1
+    },
+    {
+      "id": "fit-1",
+      "name": "Утренняя зарядка 15 мин",
+      "cat": "fitness",
+      "desc": "Суставная разминка + планка сразу после пробуждения без телефона.",
+      "x": -2.25,
+      "y": 2.4,
+      "deps": [
+        "root"
+      ],
+      "cost": 1,
+      "tier": 1,
+      "stats": {
+        "Энергия": "+1"
+      },
+      "taskType": "repeatable",
+      "proofGapHours": 18,
+      "xpReward": 15,
+      "dailyCap": 1
+    },
+    {
+      "id": "fit-2",
+      "name": "Водный баланс 2 литра",
+      "cat": "fitness",
+      "desc": "Держать бутылку воды на столе и выпивать норму до вечера.",
+      "x": -4.85,
+      "y": 4.6,
+      "deps": [
+        "fit-1"
+      ],
+      "cost": 1,
+      "tier": 2,
+      "stats": {
+        "Тонус": "+1"
+      },
+      "taskType": "repeatable",
+      "proofGapHours": 18,
+      "xpReward": 15,
+      "dailyCap": 1
+    },
+    {
+      "id": "fit-3",
+      "name": "Сон 7.5+ часов по графику",
+      "cat": "fitness",
+      "desc": "Убирать экраны за 40 минут до сна и ложиться в одно и то же время.",
+      "x": -2.25,
+      "y": 4.6,
+      "deps": [
+        "fit-1"
+      ],
+      "cost": 2,
+      "tier": 2,
+      "stats": {
+        "Реген": "+3"
+      },
+      "taskType": "repeatable",
+      "proofGapHours": 20,
+      "xpReward": 25,
+      "dailyCap": 1
+    },
+    {
+      "id": "fit-4",
+      "name": "3 силовые в неделю",
+      "cat": "fitness",
+      "desc": "Полноценная тренировка базы: подтягивания, жим, присед или бег.",
+      "x": -4.2,
+      "y": 6.8,
+      "deps": [
+        "fit-2",
+        "fit-3"
+      ],
+      "cost": 2,
+      "tier": 3,
+      "stats": {
+        "Сила": "+2"
+      },
+      "taskType": "repeatable",
+      "proofGapHours": 40,
+      "xpReward": 35,
+      "dailyCap": 1
+    },
+    {
+      "id": "fit-5",
+      "name": "Осанка и здоровая спина",
+      "cat": "fitness",
+      "desc": "Ежедневные 10 минут декомпрессии позвоночника после работы за ПК.",
+      "x": 0.35,
+      "y": 4.6,
+      "deps": [
+        "fit-1"
+      ],
+      "cost": 2,
+      "tier": 2,
+      "stats": {
+        "Здоровье": "+2"
+      },
+      "taskType": "repeatable",
+      "proofGapHours": 20,
+      "xpReward": 20,
+      "dailyCap": 1
+    },
+    {
+      "id": "fit-6",
+      "name": "Чекап анализов крови",
+      "cat": "fitness",
+      "desc": "Сдать базовую панель витаминов, ферритина и гормонов для коррекции.",
+      "x": -1.6,
+      "y": 6.8,
+      "deps": [
+        "fit-3"
+      ],
+      "cost": 3,
+      "tier": 3,
+      "stats": {
+        "Биохакинг": "+3"
+      },
+      "taskType": "milestone",
+      "proofGapHours": 168,
+      "xpReward": 70,
+      "dailyCap": 1
+    },
+    {
+      "id": "fit-7",
+      "name": "5 км без одышки",
+      "cat": "fitness",
+      "desc": "Пробежать дистанцию в ровном комфортном темпе на пульсе до 150.",
+      "x": -1.92,
+      "y": 9.0,
+      "deps": [
+        "fit-4",
+        "fit-5"
+      ],
+      "cost": 3,
+      "tier": 4,
+      "stats": {
+        "Выносливость": "+5"
+      },
+      "taskType": "milestone",
+      "proofGapHours": 72,
+      "xpReward": 95,
+      "dailyCap": 1
+    },
+    {
+      "id": "fit-8",
+      "name": "90 дней железной формы",
+      "cat": "fitness",
+      "desc": "Квартал стабильных тренировок, чистого сна и максимума энергии.",
+      "x": -1.76,
+      "y": 11.2,
+      "deps": [
+        "fit-6",
+        "fit-7"
+      ],
+      "cost": 4,
+      "tier": 4,
+      "stats": {
+        "Титул": "Атлет"
+      },
+      "taskType": "milestone",
+      "proofGapHours": 168,
+      "xpReward": 160,
+      "dailyCap": 1
+    },
+    {
+      "id": "eng-1",
+      "name": "Anki 15 минут в день",
+      "cat": "english",
+      "desc": "Повторять интервальные карточки частотных слов и фраз каждый день.",
+      "x": 4.85,
+      "y": 2.4,
+      "deps": [
+        "root"
+      ],
+      "cost": 1,
+      "tier": 1,
+      "stats": {
+        "Лексика": "+1"
+      },
+      "taskType": "repeatable",
+      "proofGapHours": 18,
+      "xpReward": 15,
+      "dailyCap": 1
+    },
+    {
+      "id": "eng-2",
+      "name": "Базовая грамматика (времена)",
+      "cat": "english",
+      "desc": "Довести до автоматизма Present/Past/Future Simple и Continuous.",
+      "x": 3.55,
+      "y": 4.6,
+      "deps": [
+        "eng-1"
+      ],
+      "cost": 1,
+      "tier": 2,
+      "stats": {
+        "База": "+2"
+      },
+      "taskType": "milestone",
+      "proofGapHours": 24,
+      "xpReward": 35,
+      "dailyCap": 1
+    },
+    {
+      "id": "eng-3",
+      "name": "Shadowing: теневой повтор",
+      "cat": "english",
+      "desc": "Повторять вслух за спикерами интонацию и ритм речи 10 минут в день.",
+      "x": 6.15,
+      "y": 4.6,
+      "deps": [
+        "eng-1"
+      ],
+      "cost": 2,
+      "tier": 2,
+      "stats": {
+        "Произношение": "+2"
+      },
+      "taskType": "repeatable",
+      "proofGapHours": 20,
+      "xpReward": 25,
+      "dailyCap": 1
+    },
+    {
+      "id": "eng-4",
+      "name": "Техдоки без переводчика",
+      "cat": "english",
+      "desc": "Читать статьи, форумы и документацию исключительно в оригинале.",
+      "x": 3.55,
+      "y": 6.8,
+      "deps": [
+        "eng-2",
+        "dev-1"
+      ],
+      "cost": 2,
+      "tier": 3,
+      "stats": {
+        "Чтение": "+2"
+      },
+      "taskType": "repeatable",
+      "proofGapHours": 24,
+      "xpReward": 30,
+      "dailyCap": 1
+    },
+    {
+      "id": "eng-5",
+      "name": "Сериалы с англ. субтитрами",
+      "cat": "english",
+      "desc": "Смотреть 1 серию любимого шоу с разбором 5 новых разговорных фраз.",
+      "x": 6.15,
+      "y": 6.8,
+      "deps": [
+        "eng-3"
+      ],
+      "cost": 2,
+      "tier": 3,
+      "stats": {
+        "Слух": "+2"
+      },
+      "taskType": "repeatable",
+      "proofGapHours": 24,
+      "xpReward": 25,
+      "dailyCap": 1
+    },
+    {
+      "id": "eng-6",
+      "name": "Разговорный клуб (30 мин)",
+      "cat": "english",
+      "desc": "Провести живой диалог с носителем или на спикинг-сессии.",
+      "x": 6.15,
+      "y": 9.0,
+      "deps": [
+        "eng-3",
+        "eng-5"
+      ],
+      "cost": 3,
+      "tier": 4,
+      "stats": {
+        "Свобода": "+3"
+      },
+      "taskType": "repeatable",
+      "proofGapHours": 48,
+      "xpReward": 55,
+      "dailyCap": 1
+    },
+    {
+      "id": "eng-7",
+      "name": "Техническое интервью B2",
+      "cat": "english",
+      "desc": "Пройти пробное собеседование целиком на английском языке.",
+      "x": 4.85,
+      "y": 11.2,
+      "deps": [
+        "eng-4",
+        "eng-6"
+      ],
+      "cost": 4,
+      "tier": 4,
+      "stats": {
+        "Уровень": "B2+"
+      },
+      "taskType": "milestone",
+      "proofGapHours": 72,
+      "xpReward": 130,
+      "dailyCap": 1
+    },
+    {
+      "id": "mind-1",
+      "name": "Чтение 30 минут перед сном",
+      "cat": "mind",
+      "desc": "Заменить ленту новостей перед сном на бумажную или электронную книгу.",
+      "x": 10.65,
+      "y": 2.4,
+      "deps": [
+        "root"
+      ],
+      "cost": 1,
+      "tier": 1,
+      "stats": {
+        "Эрудиция": "+1"
+      },
+      "taskType": "repeatable",
+      "proofGapHours": 18,
+      "xpReward": 20,
+      "dailyCap": 1
+    },
+    {
+      "id": "mind-2",
+      "name": "Атомарные заметки (Zettelkasten)",
+      "cat": "mind",
+      "desc": "Выписывать 1 ключевую мысль из прочитанного своими словами в базу знаний.",
+      "x": 10.65,
+      "y": 4.6,
+      "deps": [
+        "mind-1"
+      ],
+      "cost": 1,
+      "tier": 2,
+      "stats": {
+        "Память": "+2"
+      },
+      "taskType": "repeatable",
+      "proofGapHours": 24,
+      "xpReward": 25,
+      "dailyCap": 1
+    },
+    {
+      "id": "mind-3",
+      "name": "Карта связей идей",
+      "cat": "mind",
+      "desc": "Связывать новые заметки со старыми темами из разных сфер жизни.",
+      "x": 9.35,
+      "y": 6.8,
+      "deps": [
+        "mind-2"
+      ],
+      "cost": 2,
+      "tier": 3,
+      "stats": {
+        "Синтез": "+2"
+      },
+      "taskType": "repeatable",
+      "proofGapHours": 48,
+      "xpReward": 30,
+      "dailyCap": 1
+    },
+    {
+      "id": "mind-4",
+      "name": "1 прочитанная нон-фикшн книга",
+      "cat": "mind",
+      "desc": "Дочитать книгу до конца, оформить выжимку и выбрать 1 действие.",
+      "x": 11.95,
+      "y": 6.8,
+      "deps": [
+        "mind-1",
+        "mind-2"
+      ],
+      "cost": 2,
+      "tier": 3,
+      "stats": {
+        "Опыт": "+2"
+      },
+      "taskType": "milestone",
+      "proofGapHours": 48,
+      "xpReward": 55,
+      "dailyCap": 1
+    },
+    {
+      "id": "mind-5",
+      "name": "Недельный обзор системы",
+      "cat": "mind",
+      "desc": "Каждое воскресенье разбирать входящие заметки и обновлять дерево задач.",
+      "x": 9.35,
+      "y": 9.0,
+      "deps": [
+        "mind-3"
+      ],
+      "cost": 2,
+      "tier": 4,
+      "stats": {
+        "Ясность": "+3"
+      },
+      "taskType": "repeatable",
+      "proofGapHours": 144,
+      "xpReward": 45,
+      "dailyCap": 1
+    },
+    {
+      "id": "mind-6",
+      "name": "Библиотека: 12 книг за год",
+      "cat": "mind",
+      "desc": "Закрыть годовой книжный челлендж с полной базой конспектов.",
+      "x": 10.65,
+      "y": 11.2,
+      "deps": [
+        "mind-4",
+        "mind-5"
+      ],
+      "cost": 4,
+      "tier": 4,
+      "stats": {
+        "Мудрость": "+5"
+      },
+      "taskType": "milestone",
+      "proofGapHours": 168,
+      "xpReward": 150,
+      "dailyCap": 1
+    },
+    {
+      "id": "chs-1",
+      "name": "Утро без соцсетей (60 мин)",
+      "cat": "chaos",
+      "desc": "Первый час дня посвящать себе, планам и завтраку, а не чужим лентам.",
+      "x": 16.45,
+      "y": 2.4,
+      "deps": [
+        "root"
+      ],
+      "cost": 1,
+      "tier": 1,
+      "stats": {
+        "Воля": "+2"
+      },
+      "taskType": "repeatable",
+      "proofGapHours": 18,
+      "xpReward": 20,
+      "dailyCap": 1
+    },
+    {
+      "id": "chs-2",
+      "name": "90 минут глубокого фокуса",
+      "cat": "chaos",
+      "desc": "Блок работы без уведомлений с таймером на одну главную задачу дня.",
+      "x": 15.15,
+      "y": 4.6,
+      "deps": [
+        "chs-1"
+      ],
+      "cost": 2,
+      "tier": 2,
+      "stats": {
+        "Концентрация": "+2"
+      },
+      "taskType": "repeatable",
+      "proofGapHours": 20,
+      "xpReward": 30,
+      "dailyCap": 1
+    },
+    {
+      "id": "chs-3",
+      "name": "Дневник мыслей и инсайтов",
+      "cat": "chaos",
+      "desc": "Фиксировать идеи, наблюдения и внутреннее состояние.",
+      "x": 17.75,
+      "y": 4.6,
+      "deps": [
+        "chs-1"
+      ],
+      "cost": 1,
+      "tier": 2,
+      "stats": {
+        "Интуиция": "+2"
+      },
+      "taskType": "repeatable",
+      "proofGapHours": 24,
+      "xpReward": 20,
+      "dailyCap": 1
+    },
+    {
+      "id": "chs-4",
+      "name": "Визуализация цели",
+      "cat": "chaos",
+      "desc": "Формулировать чёткое намерение на проект и закреплять визуальным образом.",
+      "x": 17.75,
+      "y": 6.8,
+      "deps": [
+        "chs-3"
+      ],
+      "cost": 2,
+      "tier": 3,
+      "stats": {
+        "Намерение": "+3"
+      },
+      "taskType": "repeatable",
+      "proofGapHours": 48,
+      "xpReward": 35,
+      "dailyCap": 1
+    },
+    {
+      "id": "chs-5",
+      "name": "Цифровой детокс (Воскресенье)",
+      "cat": "chaos",
+      "desc": "День без коротких видео, бесконечного скролла и лишнего шума.",
+      "x": 15.15,
+      "y": 6.8,
+      "deps": [
+        "chs-2"
+      ],
+      "cost": 3,
+      "tier": 3,
+      "stats": {
+        "Покой": "+4"
+      },
+      "taskType": "repeatable",
+      "proofGapHours": 144,
+      "xpReward": 55,
+      "dailyCap": 1
+    },
+    {
+      "id": "chs-6",
+      "name": "Состояние потока по запросу",
+      "cat": "chaos",
+      "desc": "Мастерское владение вниманием: вход в фокус за 5 минут.",
+      "x": 16.45,
+      "y": 9.0,
+      "deps": [
+        "chs-4",
+        "chs-5",
+        "mind-5"
+      ],
+      "cost": 4,
+      "tier": 4,
+      "stats": {
+        "Мастер": "+5"
+      },
+      "taskType": "milestone",
+      "proofGapHours": 168,
+      "xpReward": 160,
+      "dailyCap": 1
+    },
+    {
+      "id": "gam-1",
+      "name": "Оформление сцен в OBS",
+      "cat": "gaming",
+      "desc": "Настроить оверлей, микрофон, веб-камеру и переходы сцен без лагов.",
+      "x": 22.58,
+      "y": 2.4,
+      "deps": [
+        "root"
+      ],
+      "cost": 1,
+      "tier": 1,
+      "stats": {
+        "Техника": "+1"
+      },
+      "taskType": "milestone",
+      "proofGapHours": 24,
+      "xpReward": 30,
+      "dailyCap": 1
+    },
+    {
+      "id": "gam-2",
+      "name": "Игровой вечер по расписанию",
+      "cat": "gaming",
+      "desc": "Осознанно выделять 2 часа вечером для удовольствия без чувства вины.",
+      "x": 21.28,
+      "y": 4.6,
+      "deps": [
+        "gam-1",
+        "chs-2"
+      ],
+      "cost": 1,
+      "tier": 3,
+      "stats": {
+        "Баланс": "+2"
+      },
+      "taskType": "repeatable",
+      "proofGapHours": 24,
+      "xpReward": 20,
+      "dailyCap": 1
+    },
+    {
+      "id": "gam-3",
+      "name": "Тестовая трансляция для друзей",
+      "cat": "gaming",
+      "desc": "Проверить стабильность битрейта и звука на закрытом стриме.",
+      "x": 23.88,
+      "y": 4.6,
+      "deps": [
+        "gam-1",
+        "yt-2"
+      ],
+      "cost": 2,
+      "tier": 3,
+      "stats": {
+        "Опыт": "+2"
+      },
+      "taskType": "milestone",
+      "proofGapHours": 48,
+      "xpReward": 45,
+      "dailyCap": 1
+    },
+    {
+      "id": "gam-4",
+      "name": "Нарезки хайлайтов в Shorts",
+      "cat": "gaming",
+      "desc": "Вырезать 3 смешных или эпичных момента со стрима в вертикальный формат.",
+      "x": 24.53,
+      "y": 6.8,
+      "deps": [
+        "gam-3",
+        "yt-4"
+      ],
+      "cost": 3,
+      "tier": 4,
+      "stats": {
+        "Охват": "+3"
+      },
+      "taskType": "repeatable",
+      "proofGapHours": 48,
+      "xpReward": 45,
+      "dailyCap": 1
+    },
+    {
+      "id": "gam-5",
+      "name": "Челлендж-прохождение игры",
+      "cat": "gaming",
+      "desc": "Пройти сложную RPG или игру на высокой сложности в прямом эфире.",
+      "x": 21.93,
+      "y": 6.8,
+      "deps": [
+        "gam-2",
+        "gam-3"
+      ],
+      "cost": 3,
+      "tier": 4,
+      "stats": {
+        "Характер": "+4"
+      },
+      "taskType": "milestone",
+      "proofGapHours": 72,
+      "xpReward": 95,
+      "dailyCap": 1
+    },
+    {
+      "id": "gam-6",
+      "name": "Своё комьюнити в Discord",
+      "cat": "gaming",
+      "desc": "Собрать уютное сообщество зрителей для совместных каток и ивентов.",
+      "x": 23.23,
+      "y": 9.0,
+      "deps": [
+        "gam-4",
+        "gam-5"
+      ],
+      "cost": 4,
+      "tier": 4,
+      "stats": {
+        "Харизма": "+5"
+      },
+      "taskType": "milestone",
+      "proofGapHours": 168,
+      "xpReward": 150,
+      "dailyCap": 1
+    }
+  ],
+  "logs": [
+    {
+      "id": "log-demo-000",
+      "taskId": "dev-2",
+      "taskName": "Чистый код и рефакторинг",
+      "ts": "2026-11-14T19:30:00.000Z",
+      "xpGain": 25,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-demo-001",
+      "taskId": "chs-2",
+      "taskName": "90 минут глубокого фокуса",
+      "ts": "2026-11-14T16:30:00.000Z",
+      "xpGain": 30,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-demo-002",
+      "taskId": "fit-4",
+      "taskName": "3 силовые в неделю",
+      "ts": "2026-11-13T13:30:00.000Z",
+      "xpGain": 35,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-demo-003",
+      "taskId": "eng-3",
+      "taskName": "Shadowing: теневой повтор",
+      "ts": "2026-11-13T10:30:00.000Z",
+      "xpGain": 25,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-demo-004",
+      "taskId": "yt-5",
+      "taskName": "Кликабельное превью",
+      "ts": "2026-11-12T17:30:00.000Z",
+      "xpGain": 35,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-demo-005",
+      "taskId": "mind-2",
+      "taskName": "Атомарные заметки (Zettelkasten)",
+      "ts": "2026-11-12T14:30:00.000Z",
+      "xpGain": 25,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-rep-000",
+      "taskId": "dev-1",
+      "taskName": "1 задача алгоритмов в день",
+      "ts": "2026-11-11T19:30:00.000Z",
+      "xpGain": 20,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-demo-006",
+      "taskId": "cap-4",
+      "taskName": "Автоперевод 20% дохода",
+      "ts": "2026-11-11T11:30:00.000Z",
+      "xpGain": 40,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-demo-007",
+      "taskId": "dev-4",
+      "taskName": "Собственный pet-проект",
+      "ts": "2026-11-10T18:30:00.000Z",
+      "xpGain": 70,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-rep-001",
+      "taskId": "fit-1",
+      "taskName": "Утренняя зарядка 15 мин",
+      "ts": "2026-11-10T14:30:00.000Z",
+      "xpGain": 15,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-demo-008",
+      "taskId": "yt-4",
+      "taskName": "Монтаж с динамикой",
+      "ts": "2026-11-09T15:30:00.000Z",
+      "xpGain": 55,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-rep-002",
+      "taskId": "eng-1",
+      "taskName": "Anki 15 минут в день",
+      "ts": "2026-11-09T09:30:00.000Z",
+      "xpGain": 15,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-rep-003",
+      "taskId": "mind-1",
+      "taskName": "Чтение 30 минут перед сном",
+      "ts": "2026-11-08T16:30:00.000Z",
+      "xpGain": 20,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-demo-009",
+      "taskId": "fit-3",
+      "taskName": "Сон 7.5+ часов по графику",
+      "ts": "2026-11-08T12:30:00.000Z",
+      "xpGain": 25,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-demo-010",
+      "taskId": "gam-3",
+      "taskName": "Тестовая трансляция для друзей",
+      "ts": "2026-11-07T19:30:00.000Z",
+      "xpGain": 45,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-rep-004",
+      "taskId": "cap-1",
+      "taskName": "Учёт всех трат",
+      "ts": "2026-11-07T11:30:00.000Z",
+      "xpGain": 15,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-rep-005",
+      "taskId": "chs-2",
+      "taskName": "90 минут глубокого фокуса",
+      "ts": "2026-11-06T18:30:00.000Z",
+      "xpGain": 30,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-demo-011",
+      "taskId": "eng-4",
+      "taskName": "Техдоки без переводчика",
+      "ts": "2026-11-06T16:30:00.000Z",
+      "xpGain": 30,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-rep-006",
+      "taskId": "yt-1",
+      "taskName": "Дневник идей для видео",
+      "ts": "2026-11-05T13:30:00.000Z",
+      "xpGain": 15,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-demo-012",
+      "taskId": "mind-4",
+      "taskName": "1 прочитанная нон-фикшн книга",
+      "ts": "2026-11-04T13:30:00.000Z",
+      "xpGain": 55,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-rep-007",
+      "taskId": "dev-1",
+      "taskName": "1 задача алгоритмов в день",
+      "ts": "2026-11-04T08:30:00.000Z",
+      "xpGain": 20,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-rep-008",
+      "taskId": "fit-1",
+      "taskName": "Утренняя зарядка 15 мин",
+      "ts": "2026-11-03T15:30:00.000Z",
+      "xpGain": 15,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-demo-013",
+      "taskId": "cap-3",
+      "taskName": "Подушка 100к ₽",
+      "ts": "2026-11-02T10:30:00.000Z",
+      "xpGain": 60,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-rep-009",
+      "taskId": "eng-1",
+      "taskName": "Anki 15 минут в день",
+      "ts": "2026-11-02T10:30:00.000Z",
+      "xpGain": 15,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-demo-014",
+      "taskId": "chs-1",
+      "taskName": "Утро без соцсетей (60 мин)",
+      "ts": "2026-11-01T17:30:00.000Z",
+      "xpGain": 20,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-rep-010",
+      "taskId": "mind-1",
+      "taskName": "Чтение 30 минут перед сном",
+      "ts": "2026-11-01T17:30:00.000Z",
+      "xpGain": 20,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-rep-011",
+      "taskId": "cap-1",
+      "taskName": "Учёт всех трат",
+      "ts": "2026-10-31T12:30:00.000Z",
+      "xpGain": 15,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-rep-012",
+      "taskId": "chs-2",
+      "taskName": "90 минут глубокого фокуса",
+      "ts": "2026-10-30T19:30:00.000Z",
+      "xpGain": 30,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-demo-015",
+      "taskId": "fit-1",
+      "taskName": "Утренняя зарядка 15 мин",
+      "ts": "2026-10-30T14:30:00.000Z",
+      "xpGain": 15,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-rep-013",
+      "taskId": "yt-1",
+      "taskName": "Дневник идей для видео",
+      "ts": "2026-10-29T14:30:00.000Z",
+      "xpGain": 15,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-demo-016",
+      "taskId": "dev-1",
+      "taskName": "1 задача алгоритмов в день",
+      "ts": "2026-10-28T11:30:00.000Z",
+      "xpGain": 20,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-rep-014",
+      "taskId": "dev-1",
+      "taskName": "1 задача алгоритмов в день",
+      "ts": "2026-10-28T09:30:00.000Z",
+      "xpGain": 20,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-rep-015",
+      "taskId": "fit-1",
+      "taskName": "Утренняя зарядка 15 мин",
+      "ts": "2026-10-27T16:30:00.000Z",
+      "xpGain": 15,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-demo-017",
+      "taskId": "eng-1",
+      "taskName": "Anki 15 минут в день",
+      "ts": "2026-10-26T18:30:00.000Z",
+      "xpGain": 15,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-rep-016",
+      "taskId": "eng-1",
+      "taskName": "Anki 15 минут в день",
+      "ts": "2026-10-26T11:30:00.000Z",
+      "xpGain": 15,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-rep-017",
+      "taskId": "mind-1",
+      "taskName": "Чтение 30 минут перед сном",
+      "ts": "2026-10-25T18:30:00.000Z",
+      "xpGain": 20,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-demo-018",
+      "taskId": "yt-2",
+      "taskName": "Базовый звук и петличка",
+      "ts": "2026-10-24T15:30:00.000Z",
+      "xpGain": 30,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-rep-018",
+      "taskId": "cap-1",
+      "taskName": "Учёт всех трат",
+      "ts": "2026-10-24T13:30:00.000Z",
+      "xpGain": 15,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-rep-019",
+      "taskId": "chs-2",
+      "taskName": "90 минут глубокого фокуса",
+      "ts": "2026-10-23T08:30:00.000Z",
+      "xpGain": 30,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-rep-020",
+      "taskId": "yt-1",
+      "taskName": "Дневник идей для видео",
+      "ts": "2026-10-22T15:30:00.000Z",
+      "xpGain": 15,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-demo-019",
+      "taskId": "cap-2",
+      "taskName": "Оптимизация подписок",
+      "ts": "2026-10-21T12:30:00.000Z",
+      "xpGain": 35,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-rep-021",
+      "taskId": "dev-1",
+      "taskName": "1 задача алгоритмов в день",
+      "ts": "2026-10-21T10:30:00.000Z",
+      "xpGain": 20,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-rep-022",
+      "taskId": "fit-1",
+      "taskName": "Утренняя зарядка 15 мин",
+      "ts": "2026-10-20T17:30:00.000Z",
+      "xpGain": 15,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-rep-023",
+      "taskId": "eng-1",
+      "taskName": "Anki 15 минут в день",
+      "ts": "2026-10-19T12:30:00.000Z",
+      "xpGain": 15,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-demo-020",
+      "taskId": "gam-1",
+      "taskName": "Оформление сцен в OBS",
+      "ts": "2026-10-18T19:30:00.000Z",
+      "xpGain": 30,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-rep-024",
+      "taskId": "mind-1",
+      "taskName": "Чтение 30 минут перед сном",
+      "ts": "2026-10-18T19:30:00.000Z",
+      "xpGain": 20,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-rep-025",
+      "taskId": "cap-1",
+      "taskName": "Учёт всех трат",
+      "ts": "2026-10-17T14:30:00.000Z",
+      "xpGain": 15,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-rep-026",
+      "taskId": "chs-2",
+      "taskName": "90 минут глубокого фокуса",
+      "ts": "2026-10-16T09:30:00.000Z",
+      "xpGain": 30,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-demo-021",
+      "taskId": "dev-3",
+      "taskName": "Git workflow и ветвление",
+      "ts": "2026-10-15T16:30:00.000Z",
+      "xpGain": 30,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-rep-027",
+      "taskId": "yt-1",
+      "taskName": "Дневник идей для видео",
+      "ts": "2026-10-15T16:30:00.000Z",
+      "xpGain": 15,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-rep-028",
+      "taskId": "dev-1",
+      "taskName": "1 задача алгоритмов в день",
+      "ts": "2026-10-14T11:30:00.000Z",
+      "xpGain": 20,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-rep-029",
+      "taskId": "fit-1",
+      "taskName": "Утренняя зарядка 15 мин",
+      "ts": "2026-10-13T18:30:00.000Z",
+      "xpGain": 15,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-demo-022",
+      "taskId": "eng-2",
+      "taskName": "Базовая грамматика (времена)",
+      "ts": "2026-10-12T13:30:00.000Z",
+      "xpGain": 35,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-rep-030",
+      "taskId": "eng-1",
+      "taskName": "Anki 15 минут в день",
+      "ts": "2026-10-12T13:30:00.000Z",
+      "xpGain": 15,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-rep-031",
+      "taskId": "mind-1",
+      "taskName": "Чтение 30 минут перед сном",
+      "ts": "2026-10-11T08:30:00.000Z",
+      "xpGain": 20,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-rep-032",
+      "taskId": "cap-1",
+      "taskName": "Учёт всех трат",
+      "ts": "2026-10-10T15:30:00.000Z",
+      "xpGain": 15,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-demo-023",
+      "taskId": "cap-1",
+      "taskName": "Учёт всех трат",
+      "ts": "2026-10-09T10:30:00.000Z",
+      "xpGain": 15,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-rep-033",
+      "taskId": "chs-2",
+      "taskName": "90 минут глубокого фокуса",
+      "ts": "2026-10-09T10:30:00.000Z",
+      "xpGain": 30,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-rep-034",
+      "taskId": "yt-1",
+      "taskName": "Дневник идей для видео",
+      "ts": "2026-10-08T17:30:00.000Z",
+      "xpGain": 15,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-rep-035",
+      "taskId": "dev-1",
+      "taskName": "1 задача алгоритмов в день",
+      "ts": "2026-10-07T12:30:00.000Z",
+      "xpGain": 20,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-rep-036",
+      "taskId": "fit-1",
+      "taskName": "Утренняя зарядка 15 мин",
+      "ts": "2026-10-06T19:30:00.000Z",
+      "xpGain": 15,
+      "suspicious": false,
+      "rejected": false
+    },
+    {
+      "id": "log-demo-024",
+      "taskId": "root",
+      "taskName": "Пробуждение Героя",
+      "ts": "2026-09-30T17:30:00.000Z",
+      "xpGain": 100,
+      "suspicious": false,
+      "rejected": false
+    }
+  ],
+  "meta": {
+    "points": 12,
+    "xp": 1585,
+    "totalCompletions": 62,
+    "learned": [
+      "root",
+      "cap-1",
+      "cap-2",
+      "cap-3",
+      "cap-4",
+      "yt-1",
+      "yt-2",
+      "yt-3",
+      "yt-4",
+      "yt-5",
+      "dev-1",
+      "dev-2",
+      "dev-3",
+      "dev-4",
+      "dev-5",
+      "fit-1",
+      "fit-2",
+      "fit-3",
+      "fit-4",
+      "fit-5",
+      "eng-1",
+      "eng-2",
+      "eng-3",
+      "eng-4",
+      "mind-1",
+      "mind-2",
+      "mind-3",
+      "mind-4",
+      "chs-1",
+      "chs-2",
+      "chs-3",
+      "gam-1",
+      "gam-2",
+      "gam-3"
+    ],
+    "antiCheat": {
+      "maxClaimsPerDay": 8,
+      "suspiciousWindowMinutes": 5
+    }
+  }
+}

@@ -1,0 +1,386 @@
+export const KEY = 'task-skill-tree-v4';
+export const GRID = 90;
+export const MIN_SCALE = 0.2;
+export const MAX_SCALE = 2.5;
+
+export const DEFAULT_CATEGORIES = () => ({
+  core: {
+    label: 'Точка Сборки',
+    color: '#c8971a',
+    icon: '✦'
+  },
+  health: {
+    label: 'Здоровье',
+    color: '#4a9c5f',
+    icon: '🏃'
+  },
+  learning: {
+    label: 'Навыки & Учёба',
+    color: '#4a80c0',
+    icon: '📚'
+  },
+  projects: {
+    label: 'Проекты',
+    color: '#d05050',
+    icon: '🛠️'
+  },
+  finance: {
+    label: 'Финансы',
+    color: '#e07a30',
+    icon: '💰'
+  },
+  focus: {
+    label: 'Фокус & Отдых',
+    color: '#8860c0',
+    icon: '🧘'
+  }
+});
+
+export const DEFAULT_TASKS = () => ([
+  {
+    id: 'root',
+    name: 'Начало пути',
+    cat: 'core',
+    desc: 'Центральная точка дерева. Выбери 2–3 простых шага в разных ветках, чтобы начать прокачку без перегруза.',
+    x: 0,
+    y: 0,
+    deps: [],
+    cost: 0,
+    tier: 0,
+    stats: { Статус: 'Старт' },
+    taskType: 'root',
+    proofGapHours: 0,
+    xpReward: 0,
+    dailyCap: 0
+  },
+
+  // Health (4 tasks)
+  {
+    id: 'hl-1',
+    name: 'Зарядка 10 минут',
+    cat: 'health',
+    desc: 'Лёгкая разминка или растяжка после пробуждения — минимум усилий, максимум пользы.',
+    x: 0,
+    y: -2.2,
+    deps: ['root'],
+    cost: 1,
+    tier: 1,
+    stats: { Энергия: '+1' },
+    taskType: 'repeatable',
+    proofGapHours: 18,
+    xpReward: 20,
+    dailyCap: 1
+  },
+  {
+    id: 'hl-2',
+    name: 'Прогулка 30 минут',
+    cat: 'health',
+    desc: 'Выйти на свежий воздух без спешки: перезагрузить голову и набрать шаги.',
+    x: -1.1,
+    y: -4.4,
+    deps: ['hl-1'],
+    cost: 2,
+    tier: 2,
+    stats: { Тонус: '+2' },
+    taskType: 'repeatable',
+    proofGapHours: 20,
+    xpReward: 25,
+    dailyCap: 1
+  },
+  {
+    id: 'hl-3',
+    name: 'Сон до полуночи',
+    cat: 'health',
+    desc: 'Убрать экран за 30 минут до сна и лечь спать по графику.',
+    x: 1.1,
+    y: -4.4,
+    deps: ['hl-1'],
+    cost: 2,
+    tier: 2,
+    stats: { Восстановление: '+2' },
+    taskType: 'repeatable',
+    proofGapHours: 20,
+    xpReward: 25,
+    dailyCap: 1
+  },
+  {
+    id: 'hl-4',
+    name: 'Неделя в режиме',
+    cat: 'health',
+    desc: '7 дней подряд с нормальным сном и движением — прочный фундамент энергии.',
+    x: 0,
+    y: -6.6,
+    deps: ['hl-2', 'hl-3'],
+    cost: 3,
+    tier: 3,
+    stats: { Выносливость: '+4' },
+    taskType: 'milestone',
+    proofGapHours: 48,
+    xpReward: 80,
+    dailyCap: 1
+  },
+
+  // Learning (4 tasks)
+  {
+    id: 'lr-1',
+    name: 'Чтение 15 минут',
+    cat: 'learning',
+    desc: 'Прочитать несколько страниц книги или полезной статьи вместо ленты новостей.',
+    x: 2.3,
+    y: -0.9,
+    deps: ['root'],
+    cost: 1,
+    tier: 1,
+    stats: { Кругозор: '+1' },
+    taskType: 'repeatable',
+    proofGapHours: 18,
+    xpReward: 20,
+    dailyCap: 1
+  },
+  {
+    id: 'lr-2',
+    name: 'Практика навыка 20 мин',
+    cat: 'learning',
+    desc: 'Короткий ежедневный подход к языку, программированию, музыке или любой выбранной теме.',
+    x: 4.5,
+    y: -2.0,
+    deps: ['lr-1'],
+    cost: 2,
+    tier: 2,
+    stats: { Мастерство: '+2' },
+    taskType: 'repeatable',
+    proofGapHours: 18,
+    xpReward: 25,
+    dailyCap: 1
+  },
+  {
+    id: 'lr-3',
+    name: 'Заметка с главной идеей',
+    cat: 'learning',
+    desc: 'Записать 1–2 мысли своими словами, чтобы знания реально запоминались.',
+    x: 4.7,
+    y: -0.1,
+    deps: ['lr-1'],
+    cost: 2,
+    tier: 2,
+    stats: { Память: '+2' },
+    taskType: 'repeatable',
+    proofGapHours: 20,
+    xpReward: 20,
+    dailyCap: 1
+  },
+  {
+    id: 'lr-4',
+    name: 'Мини-курс или книга',
+    cat: 'learning',
+    desc: 'Довести до конца одну книгу или небольшой модуль обучения и собрать конспект.',
+    x: 6.9,
+    y: -1.1,
+    deps: ['lr-2', 'lr-3'],
+    cost: 3,
+    tier: 3,
+    stats: { Интеллект: '+4' },
+    taskType: 'milestone',
+    proofGapHours: 48,
+    xpReward: 90,
+    dailyCap: 1
+  },
+
+  // Projects (4 tasks)
+  {
+    id: 'pr-1',
+    name: 'Один шаг 25 минут',
+    cat: 'projects',
+    desc: 'Поставить таймер на 25 минут и сдвинуть личный проект или рабочую задачу без перфекционизма.',
+    x: 1.7,
+    y: 2.0,
+    deps: ['root'],
+    cost: 1,
+    tier: 1,
+    stats: { Прогресс: '+1' },
+    taskType: 'repeatable',
+    proofGapHours: 18,
+    xpReward: 25,
+    dailyCap: 2
+  },
+  {
+    id: 'pr-2',
+    name: 'План на 3 задачи',
+    cat: 'projects',
+    desc: 'Выбрать три конкретных действия, которые дадут заметный результат на этой неделе.',
+    x: 2.4,
+    y: 4.2,
+    deps: ['pr-1'],
+    cost: 1,
+    tier: 2,
+    stats: { Ясность: '+2' },
+    taskType: 'repeatable',
+    proofGapHours: 48,
+    xpReward: 25,
+    dailyCap: 1
+  },
+  {
+    id: 'pr-3',
+    name: 'Черновик или прототип',
+    cat: 'projects',
+    desc: 'Собрать первую рабочую версию — пусть неидеальную, зато живую.',
+    x: 4.3,
+    y: 3.1,
+    deps: ['pr-1'],
+    cost: 2,
+    tier: 2,
+    stats: { Опыт: '+3' },
+    taskType: 'milestone',
+    proofGapHours: 24,
+    xpReward: 50,
+    dailyCap: 1
+  },
+  {
+    id: 'pr-4',
+    name: 'Первый релиз',
+    cat: 'projects',
+    desc: 'Довести проект до финала и показать результат миру или клиенту.',
+    x: 5.0,
+    y: 5.2,
+    deps: ['pr-2', 'pr-3'],
+    cost: 3,
+    tier: 3,
+    stats: { Уверенность: '+5' },
+    taskType: 'milestone',
+    proofGapHours: 48,
+    xpReward: 100,
+    dailyCap: 1
+  },
+
+  // Finance (4 tasks)
+  {
+    id: 'fn-1',
+    name: 'Учёт расходов за день',
+    cat: 'finance',
+    desc: 'Записать траты за день — занимает 2 минуты и сразу показывает, куда уходят деньги.',
+    x: -1.7,
+    y: 2.0,
+    deps: ['root'],
+    cost: 1,
+    tier: 1,
+    stats: { Контроль: '+1' },
+    taskType: 'repeatable',
+    proofGapHours: 18,
+    xpReward: 15,
+    dailyCap: 1
+  },
+  {
+    id: 'fn-2',
+    name: 'Отменить лишние подписки',
+    cat: 'finance',
+    desc: 'Проверить регулярные списания и оставить только те сервисы, которыми реально пользуешься.',
+    x: -4.1,
+    y: 3.0,
+    deps: ['fn-1'],
+    cost: 1,
+    tier: 2,
+    stats: { Экономия: '+2' },
+    taskType: 'milestone',
+    proofGapHours: 24,
+    xpReward: 40,
+    dailyCap: 1
+  },
+  {
+    id: 'fn-3',
+    name: 'Пополнить копилку',
+    cat: 'finance',
+    desc: 'Перевести комфортную сумму в резерв или накопительный счёт.',
+    x: -2.2,
+    y: 4.3,
+    deps: ['fn-1'],
+    cost: 2,
+    tier: 2,
+    stats: { Запас: '+2' },
+    taskType: 'repeatable',
+    proofGapHours: 48,
+    xpReward: 30,
+    dailyCap: 1
+  },
+  {
+    id: 'fn-4',
+    name: 'Финансовая подушка',
+    cat: 'finance',
+    desc: 'Собрать первый ощутимый резерв, дающий спокойствие и свободу манёвра.',
+    x: -4.6,
+    y: 5.1,
+    deps: ['fn-2', 'fn-3'],
+    cost: 3,
+    tier: 3,
+    stats: { Защита: '+4' },
+    taskType: 'milestone',
+    proofGapHours: 72,
+    xpReward: 100,
+    dailyCap: 1
+  },
+
+  // Focus & Rest (4 tasks)
+  {
+    id: 'fc-1',
+    name: 'Утро без ленты 30 мин',
+    cat: 'focus',
+    desc: 'Начать день со своих мыслей и завтрака, а не с чужих новостей и уведомлений.',
+    x: -2.3,
+    y: -0.9,
+    deps: ['root'],
+    cost: 1,
+    tier: 1,
+    stats: { Внимание: '+1' },
+    taskType: 'repeatable',
+    proofGapHours: 18,
+    xpReward: 20,
+    dailyCap: 1
+  },
+  {
+    id: 'fc-2',
+    name: 'Блок глубокой работы',
+    cat: 'focus',
+    desc: '45–60 минут без уведомлений и переключений на одну главную задачу.',
+    x: -4.5,
+    y: -2.0,
+    deps: ['fc-1'],
+    cost: 2,
+    tier: 2,
+    stats: { Фокус: '+2' },
+    taskType: 'repeatable',
+    proofGapHours: 18,
+    xpReward: 30,
+    dailyCap: 2
+  },
+  {
+    id: 'fc-3',
+    name: 'Осознанный отдых',
+    cat: 'focus',
+    desc: 'Выделить час на любимое хобби, игру или тишину без чувства вины.',
+    x: -4.7,
+    y: -0.1,
+    deps: ['fc-1'],
+    cost: 1,
+    tier: 2,
+    stats: { Баланс: '+2' },
+    taskType: 'repeatable',
+    proofGapHours: 20,
+    xpReward: 20,
+    dailyCap: 1
+  },
+  {
+    id: 'fc-4',
+    name: 'Итоги недели',
+    cat: 'focus',
+    desc: 'В воскресенье подвести итоги: что сработало, где устал и какие шаги оставить дальше.',
+    x: -6.9,
+    y: -1.1,
+    deps: ['fc-2', 'fc-3'],
+    cost: 2,
+    tier: 3,
+    stats: { Осознанность: '+3' },
+    taskType: 'repeatable',
+    proofGapHours: 144,
+    xpReward: 50,
+    dailyCap: 1
+  }
+]);

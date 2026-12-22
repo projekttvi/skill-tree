@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#131210">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Skill Tree">
+  <meta name="description" content="RPG-планировщик задач и дерево навыков с ежедневными квестами, туманом войны и ИИ-наставником">
+  <title>Skill Tree — RPG Планировщик</title>
+
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300..700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-mobile-view="quests">
+  <a class="sr-only" href="#tree-canvas">К дереву задач</a>
+
+  <header class="header">
+    <button class="btn-icon" id="burger" aria-label="Открыть меню и список задач" aria-controls="sidebar" aria-expanded="false">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+
+    <div class="logo">
+      <svg viewBox="0 0 28 28" fill="none" aria-label="Skill Tree" role="img">
+        <polygon points="14,2 26,22 2,22" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+        <circle cx="14" cy="22" r="3" fill="currentColor" opacity=".6"/><circle cx="14" cy="9" r="2" fill="currentColor"/>
+        <circle cx="8" cy="20" r="2" fill="currentColor" opacity=".6"/><circle cx="20" cy="20" r="2" fill="currentColor" opacity=".6"/>
+        <path d="M14 9L8 20M14 9l6 11M8 20l6 2M20 20l-6 2" stroke="currentColor" stroke-width="1" opacity=".4"/>
+      </svg>
+      <span>Skill Tree</span>
+    </div>
+
+    <div class="stats-bar" aria-live="polite">
+      <div class="stat"><span class="stat-label">Очки</span><span class="stat-value" id="points-display">0</span></div>
+      <div class="stat"><span class="stat-label">Изучено</span><span class="stat-value" id="learned-display">0</span></div>
+      <div class="stat"><span class="stat-label">Ур.</span><span class="stat-value" id="level-display">1</span></div>
+    </div>
+
+    <div class="header-actions">
+      <button class="btn-mentor" id="mentor-btn-top" title="Открыть ИИ-Наставника Джарвиса" aria-label="ИИ-Наставник Джарвис">
+        <span>🤖</span><span>Jarvis</span>
+      </button>
+
+      <button class="btn-icon" id="theme-toggle" aria-label="Переключить тему" title="Светлая / тёмная тема">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="app-body">
+    <div class="backdrop" id="backdrop"></div>
+
+    <aside class="sidebar" id="sidebar" aria-label="Список задач и меню">
+      <div class="sidebar-head">
+        <div class="sidebar-title">Редактор дерева</div>
+        <input type="search" class="search-input" id="search-input" placeholder="Поиск задачи…" aria-label="Поиск задачи" autocomplete="off">
+        <div class="category-tabs" id="category-tabs"></div>
+        <button class="btn-primary" id="open-create-task">+ Добавить задачу</button>
+        <div class="row2">
+          <button class="mini-btn" id="open-create-category">+ Категория</button>
+          <button class="mini-btn" id="fit-btn-side">Показать всё</button>
+        </div>
+        <button class="mini-btn" id="layout-btn-side" style="width:100%" title="Аккуратно расставить задачи по уровням зависимостей">⚡ Авто-раскладка (DAG)</button>
+        <div class="row2">
+          <button class="mini-btn" id="export-json">Экспорт JSON</button>
+          <button class="mini-btn" id="import-json">Импорт JSON</button>
+        </div>
+        <input type="file" id="import-file" accept="application/json,.json" hidden>
+      </div>
+      <div class="skill-list" id="skill-list"></div>
+      <div class="sidebar-foot">
+        <button class="mini-btn" id="add-points-btn" style="width:100%" title="Добавить тестовые очки навыков для настройки дерева">✦ Бонус: +3 очка</button>
+        <button class="mini-btn" id="load-demo-btn" style="width:100%" title="Загрузить демонстрационное дерево с историей прокачки (59 задач, 16 уровень)">🎬 Демо-данные (для обзора)</button>
+        <button class="mini-btn danger" id="reset-btn" style="width:100%">Сбросить всё дерево</button>
+      </div>
+    </aside>
+
+    <!-- Mobile-first daily quests / progress / journal panel -->
+    <section class="mobile-view" id="mobile-quests-view" aria-label="Ежедневные квесты"></section>
+
+    <main class="canvas-wrap" id="canvas-wrap">
+      <canvas id="tree-canvas" aria-label="Дерево задач"></canvas>
+
+      <div class="canvas-top-overlays">
+        <div class="mode-bar" role="group" aria-label="Режим редактора">
+          <button class="mode-btn" id="mode-pan" data-mode="pan" aria-pressed="true">Карта</button>
+          <button class="mode-btn" id="mode-move" data-mode="move" aria-pressed="false">Двигать</button>
+          <button class="mode-btn" id="mode-link" data-mode="link" aria-pressed="false">Связи</button>
+        </div>
+        <button type="button" class="breadcrumb" id="breadcrumb" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+          <span class="bc-icon" id="bc-icon"></span>
+          <span id="bc-label"></span>
+        </button>
+        <div class="mode-hint" id="mode-hint" hidden></div>
+      </div>
+
+      <div class="zoom">
+        <button class="canvas-btn active" id="fog-toggle" aria-label="Туман войны" title="Туман войны: скрывать далёкие закрытые ветки">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><path d="M4 22h16"/><path d="M7 17h10" stroke-dasharray="2 2"/></svg>
+        </button>
+        <button class="canvas-btn" id="layout-btn" aria-label="Авто-раскладка (DAG)" title="Автоматическая аккуратная раскладка дерева (DAG Layout)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="9" y="15" width="6" height="6" rx="1"/><path d="M6 9v3a3 3 0 0 0 3 3h3m6-6v3a3 3 0 0 1-3 3"/></svg>
+        </button>
+        <button class="canvas-btn hide-touch-sm" id="zoom-in" aria-label="Приблизить">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <button class="canvas-btn hide-touch-sm" id="zoom-out" aria-label="Отдалить">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/></svg>
+        </button>
+        <button class="canvas-btn" id="fit-btn" aria-label="Показать всё дерево">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+        </button>
+      </div>
+
+      <section class="dock" id="dock" data-open="false" aria-label="Панель ноды">
+        <button class="dock-handle" id="dock-handle" aria-label="Развернуть или свернуть панель"></button>
+        <div class="dock-tabs" role="tablist">
+          <button class="dock-tab" role="tab" data-tab="node" aria-selected="true">Нода</button>
+          <button class="dock-tab" role="tab" data-tab="progress" aria-selected="false">Прогресс</button>
+          <button class="dock-tab" role="tab" data-tab="journal" aria-selected="false">Журнал</button>
+        </div>
+        <div class="dock-body">
+          <div class="dock-pane" id="pane-node"></div>
+          <div class="dock-pane" id="pane-progress" hidden></div>
+          <div class="dock-pane" id="pane-journal" hidden></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Навигация">
+    <button type="button" class="mnav-btn active" data-mview="quests" aria-current="page">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span>Квесты</span>
+      <em class="mnav-badge" id="mnav-quests-badge" hidden>0</em>
+    </button>
+    <button type="button" class="mnav-btn" data-mview="map">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M12 7.5v4M12 11.5l-5 4.5M12 11.5l5 4.5"/></svg>
+      <span>Карта</span>
+    </button>
+    <button type="button" class="mnav-btn" data-mview="progress">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+      <span>Прогресс</span>
+    </button>
+    <button type="button" class="mnav-btn" data-mview="journal">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>Журнал</span>
+    </button>
+  </nav>
+
+  <div class="tooltip" id="tooltip" role="tooltip">
+    <div class="tt-name" id="tt-name"></div>
+    <div class="tt-cat" id="tt-cat"></div>
+    <div class="tt-desc" id="tt-desc"></div>
+    <div id="tt-stats"></div>
+    <div class="status" id="tt-status"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Task Modal -->
+  <div class="modal" id="task-modal" role="dialog" aria-modal="true" aria-labelledby="task-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="modal-title" id="task-modal-title">Новая задача</div>
+          <div class="note" id="task-modal-sub" style="margin-top:4px">Создай ноду и выбери, от каких задач она зависит.</div>
+        </div>
+        <button class="btn-icon" id="close-task-modal" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="form-grid">
+        <label class="field">Название<input id="task-name" class="search-input" placeholder="Например: лабораторная неделя" maxlength="80"></label>
+        <label class="field">Категория<select id="task-cat" class="search-input"></select></label>
+        <label class="field full">Описание<textarea id="task-desc" class="search-input" rows="3" maxlength="500"></textarea></label>
+        <label class="field">Цена открытия (очки)<input id="task-cost" class="search-input" type="number" inputmode="numeric" min="1" max="5" value="2"></label>
+        <label class="field">Тип<select id="task-type" class="search-input"><option value="repeatable">Повторяемая</option><option value="milestone">Веха (один раз)</option></select></label>
+        <label class="field">Пауза между отметками, ч<input id="task-gap" class="search-input" type="number" inputmode="numeric" min="1" max="168" value="24"></label>
+        <label class="field">XP за отметку<input id="task-xp" class="search-input" type="number" inputmode="numeric" min="5" max="100" value="20"></label>
+        <label class="field">Дневной лимит<input id="task-cap" class="search-input" type="number" inputmode="numeric" min="1" max="5" value="1"></label>
+        <div class="field full">Зависит от задач (можно несколько)
+          <input id="parent-filter" class="search-input" type="search" placeholder="Фильтр списка…" aria-label="Фильтр списка родителей">
+          <div class="parents" id="task-parents" role="group" aria-label="Родительские задачи"></div>
+        </div>
+      </div>
+      <div class="note">Если выбрать несколько родителей, нода откроется только после выполнения их всех.</div>
+      <button class="btn-primary" id="save-task">Создать ноду</button>
+    </div>
+  </div>
+
+  <!-- Category Modal -->
+  <div class="modal" id="category-modal" role="dialog" aria-modal="true" aria-labelledby="cat-modal-title">
+    <div class="modal-card narrow">
+      <div class="modal-head">
+        <div>
+          <div class="modal-title" id="cat-modal-title">Новая категория</div>
+          <div class="note" style="margin-top:4px">Название, цвет и смайлик.</div>
+        </div>
+        <button class="btn-icon" id="close-category-modal" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="form-grid" style="grid-template-columns:1fr 110px">
+        <label class="field">Название<input id="cat-name" class="search-input" placeholder="Например: Финансы" maxlength="30"></label>
+        <label class="field">Цвет<input id="cat-color" class="search-input" type="color" value="#3f8f7f" style="height:42px;padding:4px"></label>
+      </div>
+      <div class="field">Смайлик<div class="icon-grid" id="icon-grid"></div></div>
+      <input id="cat-icon-custom" class="search-input" placeholder="или введи свой смайлик" maxlength="4">
+      <button class="btn-primary" id="save-category">Создать категорию</button>
+    </div>
+  </div>
+
+  <!-- Main Application Script -->
+  <script type="module" src="js/app.js"></script>
+
+  <!-- Service Worker Registration for PWA / Offline Support -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

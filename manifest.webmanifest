@@ -1,0 +1,47 @@
+{
+  "id": "./",
+  "name": "Skill Tree — RPG Планировщик",
+  "short_name": "SkillTree",
+  "description": "RPG-планировщик задач и дерево навыков с ежедневными квестами, туманом войны и ИИ-наставником",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0d0c0a",
+  "theme_color": "#131210",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Квесты на сегодня",
+      "short_name": "Квесты",
+      "url": "./?view=quests",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Карта дерева",
+      "short_name": "Карта",
+      "url": "./?view=map",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
